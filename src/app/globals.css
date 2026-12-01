@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-archivo);
+  --font-sans: var(--font-geist-sans);
+  --font-serif: var(--font-instrument);
+  --font-mono: var(--font-geist-mono);
+
+  --color-void: #05060b;
+  --color-abyss: #030408;
+  --color-graphite: #0e0f13;
+  --color-graphite-2: #16181d;
+  --color-steel: #14171d;
+  --color-paper: #ece9e2;
+  --color-paper-2: #e4e0d7;
+  --color-ink: #131318;
+  --color-violet: #7c5cff;
+  --color-electric: #4d7dff;
+  --color-glow: #7ee0ff;
+  --color-silver: #c9cfdb;
+  --color-tungsten: #f0d9a8;
+  --color-fog: #9aa0ad;
+}
+
+:root {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  color-scheme: dark;
+}
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #2a2d36 transparent;
+}
+
+body {
+  background: var(--color-void);
+  color: #f4f5f7;
+  overflow-x: clip;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-violet) 45%, transparent);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-electric);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+[id] {
+  scroll-margin-top: 96px;
+}
+
+/* Hide the native cursor only while the custom one is active on fine pointers */
+html[data-cursor="on"],
+html[data-cursor="on"] * {
+  cursor: none !important;
+}
+
+@utility kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+/* Animated link underline */
+.link-line {
+  position: relative;
+}
+.link-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s var(--ease-out-expo);
+}
+.link-line:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Film grain — sits above everything, never interactive */
+.grain {
+  position: fixed;
+  inset: -100%;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  animation: grain-shift 0.9s steps(4) infinite;
+}
+@keyframes grain-shift {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-2%, 3%); }
+  50% { transform: translate(3%, -2%); }
+  75% { transform: translate(-3%, -3%); }
+  100% { transform: translate(2%, 2%); }
+}
+
+/* Scroll cue */
+.scroll-cue-line {
+  animation: scroll-cue 2.2s var(--ease-out-expo) infinite;
+}
+@keyframes scroll-cue {
+  0% { transform: translateY(-110%); }
+  55% { transform: translateY(0); }
+  100% { transform: translateY(110%); }
+}
+
+/* Static WebGL fallback — an atmospheric liquid glow rendered in CSS */
+.fallback-blob {
+  background:
+    radial-gradient(38% 42% at 32% 34%, rgba(124, 92, 255, 0.85), transparent 70%),
+    radial-gradient(34% 38% at 68% 46%, rgba(56, 217, 255, 0.6), transparent 72%),
+    radial-gradient(46% 44% at 50% 66%, rgba(77, 125, 255, 0.7), transparent 74%);
+  filter: blur(46px) saturate(1.2);
+  animation: blob-drift 16s ease-in-out infinite alternate;
+}
+@keyframes blob-drift {
+  0% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+  50% { transform: translate(-54%, -46%) rotate(24deg) scale(1.08); }
+  100% { transform: translate(-46%, -54%) rotate(-18deg) scale(0.96); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain,
+  .scroll-cue-line,
+  .fallback-blob {
+    animation: none !important;
+  }
+}
